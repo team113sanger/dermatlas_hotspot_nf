@@ -1,0 +1,36 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## Keywords
+
+As of version 0.1.0 the following *keywords* are used at the start of each
+changelog entry to indicate the impact of the change:
+
+- **REPRODUCIBILITY** - a change to the pipeline's scientific processing that
+  may cause the same input data to produce different scientific outputs or
+  results, including changes to algorithms, tolerances, randomisation,
+  scientific functionality, or output formats.
+- **ROBUSTNESS** - a fix or improvement to the pipeline's scientific
+  functionality that improves correctness, reliability, or the range of inputs
+  that can be processed, without intentionally changing the scientific results
+  of an equivalent successful analysis.
+- **INTEGRATION** - a change to how the pipeline integrates with other systems
+  or infrastructure, without changing its scientific processing or results.
+
+## [Unreleased]
+
+## [0.1.0] - unreleased
+### Added
+- **REPRODUCIBILITY** - initial pipeline: per-subcohort hotspot extraction, mpileup,
+  variant filtering and MAF update with `fur_hotspot_mutations` 1.0.3, using the tool's
+  default thresholds; finalised MAFs converted to Excel with the somatic_qc `maf:0.6.1`
+  container.
+- **INTEGRATION** - `assets/run_hotspot.sh` launcher and `assets/hotspot.config`, built
+  from `dermatlas_rnafusions_nf` 0.4.15's launcher; `lib/Utils.groovy` and
+  `.github/workflows/publish-assets.yml` copied from it unchanged. Slug `hotspot_pipe`.
+  Website logging defaults to `false` until the analysis-log service has a slot for
+  `hotspot_pipe`.

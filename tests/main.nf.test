@@ -1,0 +1,73 @@
+nextflow_pipeline {
+
+    name "Test Workflow main.nf"
+    script "main.nf"
+
+    test("Stub: hotspot rescue runs end to end and skips an empty subcohort") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+            assert workflow.success
+            // "related" has no pairs, so only "all" reaches each step.
+            assert workflow.trace.tasks().findAll { it.name.contains("EXTRACT_HOTSPOTS") }.size() == 1
+            assert workflow.trace.tasks().findAll { it.name.contains("MPILEUP_HOTSPOTS") }.size() == 1
+            assert workflow.trace.tasks().findAll { it.name.contains("UPDATE_MAF") }.size() == 1
+            assert workflow.trace.tasks().findAll { it.name.contains("MAF_TO_EXCEL") }.size() == 1
+            assert path("$outputDir/all/TEST_all.finalised.maf").exists()
+            assert path("$outputDir/all/TEST_all.hotspots.maf").exists()
+            assert path("$outputDir/all/TEST_all.mpileup.tsv").exists()
+            assert path("$outputDir/all/TEST_all.variants_to_update.tsv").exists()
+        }
+
+    }
+
+    test("Stub: a subcohort with no hotspot gets its MAF passed through") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir = "$outputDir"
+                subcohorts = [
+                    "all": [
+                        sample_list: "${projectDir}/tests/testdata/pairs_all.tsv",
+                        maf:         "${projectDir}/tests/testdata/header_only.maf"
+                    ]
+                ]
+            }
+        }
+
+        then {
+            assert workflow.success
+            assert workflow.trace.tasks().findAll { it.name.contains("MPILEUP_HOTSPOTS") }.size() == 0
+            assert workflow.trace.tasks().findAll { it.name.contains("NO_HOTSPOTS_MAF") }.size() == 1
+            assert path("$outputDir/all/TEST_all.finalised.maf").exists()
+        }
+
+    }
+
+    test("Fails fast when a paired sample has no BAM") {
+
+        options "-stub"
+
+        when {
+            params {
+                bam_path = "${projectDir}/tests/testdata/bams/Sample_T*/*bam{,.bai}"
+            }
+        }
+
+        then {
+            assert workflow.failed
+            assert workflow.stdout.any { it.contains("no BAM found") } || workflow.stderr.any { it.contains("no BAM found") }
+        }
+
+    }
+
+}
