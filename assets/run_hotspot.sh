@@ -676,8 +676,7 @@ fi
 ############################
 
 # Edit these to change every run. Opted-out runs make no network calls.
-# "false" until the analysis-log service has a hotspot_pipe slot; flip once it does.
-_DEFAULT_WEBSITE_LOGGING="false"       # log this run to the Dermatlas website
+_DEFAULT_WEBSITE_LOGGING="true"        # log this run to the Dermatlas website
 _DEFAULT_SLACK_NOTIFICATIONS="true"    # send a Slack message on completion
 _DEFAULT_CLEANUP_WORK_DIR="true"       # delete this run's work dir after a successful run
 
@@ -762,7 +761,7 @@ fi
 # Nextflow config for this run; git-clone runs point this at their own copy.
 CONFIG="${COMMANDS_DIR}/${PIPELINE_SLUG}/hotspot.config"
 # Pipeline version to run: a tag or commit hash.
-REVISION="0.1.0"
+REVISION="0.1.1"
 # Optional. If set, RUN_ID becomes <label>_<timestamp>.
 LABEL=""
 
