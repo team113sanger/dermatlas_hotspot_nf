@@ -105,7 +105,7 @@ the pipeline code.
 
 | Variable | Default | Effect when `false` |
 | --- | --- | --- |
-| `DERMATLAS_WEBSITE_LOGGING` | `false` (until `hotspot_pipe` is registered with the analysis-log service) | no analysis-log record is written to the Dermatlas website |
+| `DERMATLAS_WEBSITE_LOGGING` | `true` | no analysis-log record is written to the Dermatlas website |
 | `DERMATLAS_SLACK_NOTIFICATIONS` | `true` | no Slack message on completion or failed launch |
 | `DERMATLAS_CLEANUP_WORK_DIR` | `true` | this run's work directory is kept instead of deleted |
 
