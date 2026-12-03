@@ -23,12 +23,17 @@ changelog entry to indicate the impact of the change:
 
 ## [Unreleased]
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-03
 ### Added
 - **REPRODUCIBILITY** - initial pipeline: per-subcohort hotspot extraction, mpileup,
   variant filtering and MAF update with `fur_hotspot_mutations` 1.0.3, using the tool's
   default thresholds; finalised MAFs converted to Excel with the somatic_qc `maf:0.6.1`
-  container.
+  container. `fur_hotspot_mutations` runs from the internal GitLab-registry image, which
+  carries samtools 1.14 (the quay.io image lacks it); `MPILEUP_HOTSPOTS` fails early with a
+  clear error if samtools is missing.
+- **INTEGRATION** - per-process LSF resource requests in the `farm22` profile;
+  `MPILEUP_HOTSPOTS` retries on the `long` queue after a run-limit kill, other steps scale
+  memory and time with `task.attempt`. Launcher submits under the `team113` group.
 - **INTEGRATION** - `assets/run_hotspot.sh` launcher and `assets/hotspot.config`, built
   from `dermatlas_rnafusions_nf` 0.4.15's launcher; `lib/Utils.groovy` and
   `.github/workflows/publish-assets.yml` copied from it unchanged. Slug `hotspot_pipe`.
