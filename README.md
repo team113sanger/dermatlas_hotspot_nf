@@ -58,7 +58,7 @@ Set in [`nextflow.config`](nextflow.config). Changing any threshold is a **REPRO
 | `alt_tumour_reads` | 5 | `mpileup_variant_filter --alt_tumour_reads` |
 | `alt_normal_reads` | 3 | `mpileup_variant_filter --alt_normal_reads` |
 | `germline_tn_pairs` | 3 | `mpileup_variant_filter --germline_tn_pairs` |
-| `hotspot_container` | `quay.io/team113sanger/fur_hotspot_mutations:1.0.3` | - |
+| `hotspot_container` | `gitlab-registry.internal.sanger.ac.uk/dermatlas/fur/fur_hotspot_mutations:1.0.3` (needs samtools; the quay.io image lacks it) | - |
 
 For a non-human cohort (e.g. FUR, *Felis catus*), override `reference_fasta` in the cohort's
 `hotspot.config`.

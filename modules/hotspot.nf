@@ -70,6 +70,13 @@ process MPILEUP_HOTSPOTS {
 
     script:
     """
+    # The tool calls samtools via subprocess and reports a missing binary only as a
+    # python traceback; say plainly which container lacks it.
+    if ! command -v samtools >/dev/null 2>&1; then
+        echo "ERROR: samtools not on PATH in container ${task.container}; set params.hotspot_container to an image that has it." >&2
+        exit 127
+    fi
+
     ls -1 *.bam > bam_list.txt
     echo "${hotspot_maf}" > maf_list.txt
 
