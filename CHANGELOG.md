@@ -23,6 +23,13 @@ changelog entry to indicate the impact of the change:
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-03
+### Changed
+- **INTEGRATION** - website logging now on by default (`_DEFAULT_WEBSITE_LOGGING="true"`
+  in `assets/run_hotspot.sh`): `hotspot_pipe` runs are recorded in the Dermatlas
+  analysis log, with work-directory usage. Opt out per run with
+  `export DERMATLAS_WEBSITE_LOGGING=false`. Launcher `REVISION` set to `0.1.1`.
+
 ## [0.1.0] - 2026-12-03
 ### Added
 - **REPRODUCIBILITY** - initial pipeline: per-subcohort hotspot extraction, mpileup,
