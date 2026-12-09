@@ -70,4 +70,70 @@ nextflow_pipeline {
 
     }
 
+    test("Stub: hotspots_file switches EXTRACT_HOTSPOTS to --hotspots") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir        = "$outputDir"
+                hotspots_file = "${projectDir}/tests/testdata/hotspots.tsv"
+            }
+        }
+
+        then {
+            assert workflow.success
+            def cmd = new File("$outputDir").parentFile.toPath().resolve("work").toFile().listFiles().collectMany { d ->
+                d.listFiles().findAll { it.isDirectory() } as List
+            }.collect { new File(it, ".command.sh") }
+             .find { it.exists() && it.text.contains("extract_hotspot_mutations") }
+            assert cmd != null
+            assert cmd.text.contains("--hotspots hotspots.tsv")
+            assert !cmd.text.contains(" -m ")
+            assert path("$outputDir/all/TEST_all.finalised.maf").exists()
+        }
+
+    }
+
+    test("Stub: without hotspots_file EXTRACT_HOTSPOTS uses the recurrence filter") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+            assert workflow.success
+            def cmd = new File("$outputDir").parentFile.toPath().resolve("work").toFile().listFiles().collectMany { d ->
+                d.listFiles().findAll { it.isDirectory() } as List
+            }.collect { new File(it, ".command.sh") }
+             .find { it.exists() && it.text.contains("extract_hotspot_mutations") }
+            assert cmd != null
+            assert cmd.text.contains("-m 2")
+            assert !cmd.text.contains("--hotspots")
+        }
+
+    }
+
+    test("Fails fast when hotspots_file does not exist") {
+
+        options "-stub"
+
+        when {
+            params {
+                hotspots_file = "${projectDir}/tests/testdata/does_not_exist.tsv"
+            }
+        }
+
+        then {
+            assert workflow.failed
+            assert workflow.trace.tasks().size() == 0
+            assert (workflow.stdout + workflow.stderr).any { it.contains("does_not_exist.tsv") }
+        }
+
+    }
+
 }

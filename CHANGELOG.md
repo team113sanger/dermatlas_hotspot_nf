@@ -21,7 +21,13 @@ changelog entry to indicate the impact of the change:
 - **INTEGRATION** - a change to how the pipeline integrates with other systems
   or infrastructure, without changing its scientific processing or results.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-09
+### Added
+- **REPRODUCIBILITY** - `hotspots_file` param: a TSV of known hotspot variants passed to
+  `extract_hotspot_mutations --hotspots`, replacing the recurrence (`min_hotspot_samples`)
+  filter. The `farm22` profile defaults it to the Dermatlas+ cancer hotspots list
+  (`cancerhotspots_metadata.GRCh38.v2.megaderm_recurrent.tsv`); set `hotspots_file = null` for the old
+  behaviour.
 
 ## [0.1.1] - 2026-12-03
 ### Changed

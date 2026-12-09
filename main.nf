@@ -31,6 +31,12 @@ workflow HOTSPOT_RESCUE {
 
     reference_fasta = file(params.reference_fasta, checkIfExists: true)
     reference_fai   = file("${params.reference_fasta}.fai", checkIfExists: true)
+    // Optional known-hotspot list; [] tells EXTRACT_HOTSPOTS to use the recurrence filter.
+    hotspots_file   = params.hotspots_file ? file(params.hotspots_file, checkIfExists: true) : []
+    def hotspot_rule = params.hotspots_file ?
+        "matching ${params.hotspots_file}" :
+        ">= ${params.min_hotspot_samples} samples"
+    log.info("Hotspots: MAF variants ${hotspot_rule}")
 
     // ---- Subcohorts ----------------------------------------------------------------
     // Resolved eagerly so a bad path fails before any task is submitted. An empty
@@ -97,7 +103,7 @@ workflow HOTSPOT_RESCUE {
     maf_ch = subcohorts_ch.map { meta, maf, pair_file, sample_ids -> tuple(meta, maf) }
 
     MAKE_TN_PAIRS(subcohorts_ch.map { meta, maf, pair_file, sample_ids -> tuple(meta, pair_file) })
-    EXTRACT_HOTSPOTS(maf_ch)
+    EXTRACT_HOTSPOTS(maf_ch, hotspots_file)
 
     hotspots = EXTRACT_HOTSPOTS.out.hotspot_maf
         .branch { meta, hotspot_maf ->
@@ -105,7 +111,7 @@ workflow HOTSPOT_RESCUE {
             none:  true
         }
     hotspots.none.subscribe { meta, hotspot_maf ->
-        log.info("Subcohort '${meta.cohort_id}': no hotspot (>= ${params.min_hotspot_samples} samples); MAF passed through unchanged.")
+        log.info("Subcohort '${meta.cohort_id}': no hotspot (${hotspot_rule}); MAF passed through unchanged.")
     }
 
     MPILEUP_HOTSPOTS(
