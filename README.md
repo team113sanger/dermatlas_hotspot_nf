@@ -59,8 +59,8 @@ Set in [`nextflow.config`](nextflow.config). Changing any threshold is a **REPRO
 | `map_quality` / `base_quality` | 20 / 20 | `check_mpileup_samples_from_maf` |
 | `vaf` | 1 (%) | `mpileup_variant_filter --vaf` |
 | `alt_tumour_reads` | 5 | `mpileup_variant_filter --alt_tumour_reads` |
-| `alt_normal_reads` | 3 | `mpileup_variant_filter --alt_normal_reads` |
-| `germline_tn_pairs` | 8 | `mpileup_variant_filter --germline_tn_pairs` |
+| `alt_normal_reads` | 8 | `mpileup_variant_filter --alt_normal_reads` |
+| `germline_tn_pairs` | 20 | `mpileup_variant_filter --germline_tn_pairs` |
 | `hotspot_container` | `gitlab-registry.internal.sanger.ac.uk/dermatlas/fur/fur_hotspot_mutations:1.1.0` (needs samtools; the quay.io image lacks it) | - |
 
 For a non-human cohort (e.g. FUR, *Felis catus*), override `reference_fasta` in the cohort's

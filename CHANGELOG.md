@@ -21,6 +21,12 @@ changelog entry to indicate the impact of the change:
 - **INTEGRATION** - a change to how the pipeline integrates with other systems
   or infrastructure, without changing its scientific processing or results.
 
+## [0.3.0] - 2026-12-09
+### Changed
+- **REPRODUCIBILITY** - stricter germline filtering in `mpileup_variant_filter`:
+  `alt_normal_reads` default raised from 3 to 8 (`--alt_normal_reads`) and
+  `germline_tn_pairs` default raised from 8 to 20 (`--germline_tn_pairs`).
+
 ## [0.2.0] - 2026-12-09
 ### Added
 - **REPRODUCIBILITY** - `hotspots_file` param: a TSV of known hotspot variants passed to
