@@ -26,8 +26,13 @@ changelog entry to indicate the impact of the change:
 - **REPRODUCIBILITY** - `hotspots_file` param: a TSV of known hotspot variants passed to
   `extract_hotspot_mutations --hotspots`, replacing the recurrence (`min_hotspot_samples`)
   filter. The `farm22` profile defaults it to the Dermatlas+ cancer hotspots list
-  (`cancerhotspots_metadata.GRCh38.v2.megaderm_recurrent.tsv`); set `hotspots_file = null` for the old
-  behaviour.
+  (`cancerhotspots_metadata.GRCh38.v2.megaderm_recurrent.tsv`); outside farm22 it defaults to
+  `null`. Set `hotspots_file = null` for the old behaviour.
+
+### Changed
+- **REPRODUCIBILITY** - `germline_tn_pairs` default raised from 3 to 8
+  (`mpileup_variant_filter --germline_tn_pairs`).
+- **REPRODUCIBILITY** - `hotspot_container` bumped from `fur_hotspot_mutations:1.0.3` to `1.1.0`.
 
 ## [0.1.1] - 2026-12-03
 ### Changed

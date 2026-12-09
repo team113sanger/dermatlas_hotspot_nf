@@ -54,14 +54,14 @@ Set in [`nextflow.config`](nextflow.config). Changing any threshold is a **REPRO
 | Param | Default | Tool option |
 | --- | --- | --- |
 | `reference_fasta` | Dermatlas GRCh38 (farm22 profile); needs a `.fai` beside it | `check_mpileup_samples_from_maf` |
-| `hotspots_file` | Dermatlas `cancerhotspots_metadata.GRCh38.v2.tsv` (farm22 profile); `null` otherwise | `extract_hotspot_mutations --hotspots`; columns `Chromosome`, `Start_Position`, `Reference_Allele`, `Tumor_Seq_Allele2` (optional `End_Position`). Replaces the `-m` filter |
+| `hotspots_file` | Dermatlas+ `cancerhotspots_metadata.GRCh38.v2.megaderm_recurrent.tsv` (farm22 profile); `null` otherwise | `extract_hotspot_mutations --hotspots`; columns `Chromosome`, `Start_Position`, `Reference_Allele`, `Tumor_Seq_Allele2` (optional `End_Position`). Replaces the `-m` filter |
 | `min_hotspot_samples` | 2 | `extract_hotspot_mutations -m`; only used when `hotspots_file` is `null` |
 | `map_quality` / `base_quality` | 20 / 20 | `check_mpileup_samples_from_maf` |
 | `vaf` | 1 (%) | `mpileup_variant_filter --vaf` |
 | `alt_tumour_reads` | 5 | `mpileup_variant_filter --alt_tumour_reads` |
 | `alt_normal_reads` | 3 | `mpileup_variant_filter --alt_normal_reads` |
-| `germline_tn_pairs` | 3 | `mpileup_variant_filter --germline_tn_pairs` |
-| `hotspot_container` | `gitlab-registry.internal.sanger.ac.uk/dermatlas/fur/fur_hotspot_mutations:1.0.3` (needs samtools; the quay.io image lacks it) | - |
+| `germline_tn_pairs` | 8 | `mpileup_variant_filter --germline_tn_pairs` |
+| `hotspot_container` | `gitlab-registry.internal.sanger.ac.uk/dermatlas/fur/fur_hotspot_mutations:1.1.0` (needs samtools; the quay.io image lacks it) | - |
 
 For a non-human cohort (e.g. FUR, *Felis catus*), override `reference_fasta` in the cohort's
 `hotspot.config`, and set `hotspots_file = null` (the default list is human GRCh38).
