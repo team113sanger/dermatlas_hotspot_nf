@@ -34,20 +34,25 @@ process EXTRACT_HOTSPOTS {
 
     input:
     tuple val(meta), path(maf)
+    // Known-hotspot list, or [] to use the recurrence filter.
+    path(hotspots_file)
 
     output:
     tuple val(meta), path("${meta.study_id}_${meta.cohort_id}.hotspots.maf"), emit: hotspot_maf
 
     script:
+    def selection = hotspots_file ? "--hotspots ${hotspots_file}" : "-m ${params.min_hotspot_samples}"
     """
     fur_hotspot_mutations extract_hotspot_mutations \\
         -i ${maf} \\
-        -m ${params.min_hotspot_samples} \\
+        ${selection} \\
         -o ${meta.study_id}_${meta.cohort_id}.hotspots.maf
     """
 
     stub:
+    def selection = hotspots_file ? "--hotspots ${hotspots_file}" : "-m ${params.min_hotspot_samples}"
     """
+    # extract_hotspot_mutations ${selection}
     head -n 1 ${maf} > ${meta.study_id}_${meta.cohort_id}.hotspots.maf
     tail -n +2 ${maf} | head -n 1 >> ${meta.study_id}_${meta.cohort_id}.hotspots.maf
     """

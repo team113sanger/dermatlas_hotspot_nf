@@ -22,6 +22,13 @@ changelog entry to indicate the impact of the change:
   or infrastructure, without changing its scientific processing or results.
 
 ## [Unreleased]
+### Added
+- **REPRODUCIBILITY** - `hotspots_file` param: a TSV of known hotspot variants passed to
+  `extract_hotspot_mutations --hotspots`, replacing the recurrence (`min_hotspot_samples`)
+  filter. The `farm22` profile defaults it to the Dermatlas cancer hotspots list
+  (`cancerhotspots_metadata.GRCh38.v2.tsv`); set `hotspots_file = null` for the old
+  behaviour. A missing file fails the run before any task is submitted. Needs a
+  `fur_hotspot_mutations` image with `--hotspots` (not yet released).
 
 ## [0.1.1] - 2026-12-03
 ### Changed
